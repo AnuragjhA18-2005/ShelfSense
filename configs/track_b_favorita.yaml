@@ -3,5 +3,6 @@ perishable_families: [BREAD/BAKERY, DAIRY, DELI, EGGS, MEATS, POULTRY, PREPARED 
 horizons_days: [16, 28, 90]
 history_sensitivity: ["2013-01-01", "2014-01-01"]
 earthquake_start: "2016-04-16"
-earthquake_window_end: null  # set in Phase 0 from residual spike length
+earthquake_window_end: "2016-04-24"  # set in Phase 0 from residual spike length
 metrics: [RMSLE, WAPE, MASE, Bias, PICP_80, MPIW_80]
+produce_regime_start: "2015-06-01"

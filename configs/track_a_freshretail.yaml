@@ -18,5 +18,5 @@ recovery: {methods: [R0, R1, R2, R3], headline_requires: [R2, R3], w_min: 0.20, 
 feature_tiers: {headline: LEGAL, diagnostic_only: ORACLE}
 official_scoring: {filter: "stock_hour6_22_cnt == 0", metrics: [WAPE, WPE], per_date_then_average: true}
 # Set in Phase 0 from train only, then freeze:
-stockout_flag_value: null   # 1 or 0, decided by sign check vs stock_hour6_22_cnt
-discount_is_planned: null   # true only if Phase 0 confirms pre-planned calendar
+stockout_flag_value: 1
+discount_is_planned: false
