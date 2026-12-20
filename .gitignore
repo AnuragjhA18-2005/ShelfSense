@@ -1,0 +1,31 @@
+# --- ShelfSense: never commit data or artifacts ---
+data/
+data_locked/
+artifacts/
+export_bundle/
+*.parquet
+*.zip
+# Instacart / Favorita raw dumps if placed at root by mistake
+order_products__*.csv
+orders.csv
+train.csv
+test.csv
+
+# Python / env
+.venv/
+.venv-serve/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Colab / local
+/content/
+*.log
+.DS_Store
+Thumbs.db
+
+# Models (exported via bundle, not git)
+*.cbm
+*.ubj
+models/

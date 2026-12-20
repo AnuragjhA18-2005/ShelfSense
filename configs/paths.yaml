@@ -1,0 +1,20 @@
+# Path profiles. Notebooks pick one via SHELFSENSE_PROFILE=colab|local (default: colab if /content exists).
+colab:
+  repo: /content/ShelfSense
+  data: /content/data
+  drive_data: /content/drive/MyDrive/ShelfSense/data
+  drive_data_locked: /content/drive/MyDrive/ShelfSense/data_locked
+  drive_artifacts: /content/drive/MyDrive/ShelfSense/artifacts
+  drive_reports: /content/drive/MyDrive/ShelfSense/reports
+local:
+  repo: .
+  data: data
+  data_locked: data_locked
+  artifacts: artifacts
+  export_bundle: export_bundle
+files:
+  freshretail_train: IncFreshRetailNet-50K/train.parquet
+  freshretail_eval_locked: eval.parquet   # ONLY under data_locked/, notebook 04 only
+  foodkeeper: foodkeeper.json
+  favorita_dir: store-sales-time-series-forecasting
+  instacart_dir: Instacart-Market-Basket

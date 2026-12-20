@@ -1,0 +1,18 @@
+# Install in Colab, then freeze exact pins into requirements_colab_lock.txt in notebook 00 (Phase 0 gate).
+duckdb
+polars
+pyarrow
+pandas
+scikit-learn
+lightgbm
+xgboost
+catboost
+statsmodels
+scipy
+shap
+matplotlib
+plotly
+pyyaml
+pydantic
+joblib
+pytest

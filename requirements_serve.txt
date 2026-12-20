@@ -1,0 +1,8 @@
+# Local Phase 7 only, Python 3.12 venv (.venv-serve)
+fastapi
+uvicorn
+pydantic
+pyarrow
+duckdb
+pandas
+pyyaml

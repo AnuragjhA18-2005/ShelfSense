@@ -1,0 +1,22 @@
+seed: 42
+shelf_life_L_days: [1, 2, 3, 5]
+lead_time_ell_days: [0, 1, 2]
+service_targets: [0.90, 0.95]
+cost_ratios_cu_over_co: [0.5, 1.0, 2.0, 3.0, 4.0]
+eta_markdown: [0.0, 0.5, 1.0, 1.5]   # P5 sensitivity only; 0.0 = flag only
+psd_bins: [0.0, 0.5, 1.0, 2.0, 5.0, .inf]  # official cut also reported: Low <1, High >=1
+unseen_store_fraction: 0.20
+unseen_store_stratify: [city_id, store_volume_quartile]
+cv_folds:  # seen-store rolling origin, train days 1-90 (2024-03-28..2024-06-25)
+  - {train: [1, 62], val: [63, 69]}
+  - {train: [1, 69], val: [70, 76]}
+  - {train: [1, 76], val: [77, 83]}
+  - {train: [1, 83], val: [84, 90]}
+warmup_days: 28
+quantiles: [0.10, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
+recovery: {methods: [R0, R1, R2, R3], headline_requires: [R2, R3], w_min: 0.20, kappa_grid: [0.10, 0.20, 0.30]}
+feature_tiers: {headline: LEGAL, diagnostic_only: ORACLE}
+official_scoring: {filter: "stock_hour6_22_cnt == 0", metrics: [WAPE, WPE], per_date_then_average: true}
+# Set in Phase 0 from train only, then freeze:
+stockout_flag_value: null   # 1 or 0, decided by sign check vs stock_hour6_22_cnt
+discount_is_planned: null   # true only if Phase 0 confirms pre-planned calendar
